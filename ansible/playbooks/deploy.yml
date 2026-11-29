@@ -1,0 +1,47 @@
+---
+- name: Deploy ExamOps Application
+  hosts: application
+  become: yes
+
+  tasks:
+    - name: Update package cache
+      apt:
+        update_cache: yes
+
+    - name: Install required packages
+      apt:
+        name:
+          - python3
+          - python3-pip
+          - python3-venv
+          - sqlite3
+          - nginx
+          - git
+        state: present
+
+    - name: Create ExamOps systemd service
+      copy:
+        dest: /etc/systemd/system/examops.service
+        content: |
+          [Unit]
+          Description=ExamOps Flask Application
+          After=network.target
+
+          [Service]
+          User=ubuntu
+          WorkingDirectory=/home/ubuntu/ExamOps
+          ExecStart=/usr/bin/python3 /home/ubuntu/ExamOps/app.py
+          Restart=always
+
+          [Install]
+          WantedBy=multi-user.target
+
+    - name: Reload systemd
+      systemd:
+        daemon_reload: yes
+
+    - name: Start and enable ExamOps
+      systemd:
+        name: examops
+        state: started
+        enabled: yes

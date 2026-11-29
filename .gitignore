@@ -1,0 +1,7 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+*.pem
+*.key
+__pycache__/
+*.db

@@ -1,0 +1,2 @@
+[application]
+examops-app ansible_host=172.31.29.133 ansible_user=ubuntu

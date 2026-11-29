@@ -1,0 +1,39 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    margin-top: 100px !important;
+}
+
+h1 {
+    color: #212529;
+    font-weight: bold;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 12px 25px;
+}
+
+/* Fixed Admin Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16.666667%;
+    height: 100vh;
+    background: #111827;
+    padding: 24px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 16.666667%;
+    width: 83.333333%;
+    min-height: 100vh;
+    padding: 35px;
+}
